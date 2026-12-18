@@ -1,5 +1,12 @@
 # HDnavigator MCP — for any AI harness
 
+[![mcptry](https://mcptry.com/badge/io.github.Slavayank/hdnavigator-mcp)](https://mcptry.com/servers/io.github.Slavayank/hdnavigator-mcp)
+[![MCP Registry](https://img.shields.io/badge/MCP_Registry-Listed-2563eb)](https://registry.modelcontextprotocol.io/v0.1/servers?search=hdnavigator)
+[![Glama](https://img.shields.io/badge/Glama-Verified-16a34a)](https://glama.ai/mcp/connectors/io.github.Slavayank/hdnavigator-mcp)
+[![HDnavigator](https://img.shields.io/badge/HDnavigator-Website-7a1f3d)](https://hdnavigator.ru/en/mcp)
+[![OAuth](https://img.shields.io/badge/OAuth-2.1-0f766e)](https://hdnavigator.ru/en/mcp)
+[![License](https://img.shields.io/github/license/Slavayank/hdnavigator-mcp)](LICENSE)
+
 <p align="center">
   <a href="#english"><img alt="In English" src="https://img.shields.io/badge/In%20English-111827?style=for-the-badge"></a>
   <a href="#russian"><img alt="На русском" src="https://img.shields.io/badge/%D0%9D%D0%B0%20%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%BE%D0%BC-2563eb?style=for-the-badge"></a>
