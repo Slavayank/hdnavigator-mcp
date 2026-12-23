@@ -110,8 +110,10 @@ saved chart. Both are free; `get_new_chart` consumes balance.
 Use `import_chart_from_image` when the user supplies a bodygraph image or screenshot to save and
 discuss. Pass the image as base64 or a data URL (`image`, PNG/JPEG/WebP up to 8 MB); an optional
 `name` is allowed. The image is read on HDnavigator, its birth-time interval is used to create the
-chart, and the response has the same structure as `get_saved_chart`. It costs the same 1 RUB as
-`get_new_chart`; an already saved chart is returned without charge. If the response has
+chart, and the response has the same structure as `get_saved_chart`. It costs the same 1 cent as
+`get_new_chart`, charged from the user's balance on the hdnavigator.ru website; an already saved
+chart is returned without charge. MCP can be used for free if bodygraphs are added manually through
+the form on the website. If the response has
 `status: "yellow"`, no chart was created yet: relay the returned `values`, `flags`, `directions` and
 `reason` to the user, ask them to check the highlighted activations against the image, then retry
 `import_chart_from_image` with corrected `values` (26 entries, Design then Personality) and optional

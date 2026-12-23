@@ -1,6 +1,6 @@
 {
   "name": "hdnavigator-mcp",
-  "version": "0.5.0+universal.20261223",
+  "version": "0.5.1+universal.20261223",
   "description": "Create, view, and explain Human Design charts with HDnavigator.",
   "author": {
     "name": "HDnavigator",
@@ -18,7 +18,7 @@
   "interface": {
     "displayName": "HDnavigator MCP",
     "shortDescription": "Create and discuss Human Design charts.",
-    "longDescription": "Create, view, and explain Human Design charts using exact birth data. HDnavigator securely connects Codex to the user's saved charts, returns the bodygraph image and detailed chart parameters, and provides authoritative descriptions that Codex can translate and explain in the user's language.",
+    "longDescription": "Create, view, and explain Human Design charts from exact birth data or a bodygraph image. HDnavigator securely connects Codex to the user's saved charts, returns the bodygraph image and detailed chart parameters, and provides authoritative descriptions that Codex can translate and explain in the user's language. New charts cost 1 cent from the hdnavigator.ru balance; MCP can be used for free if bodygraphs are added manually on the website.",
     "developerName": "HDnavigator",
     "category": "Productivity",
     "websiteURL": "https://hdnavigator.ru",

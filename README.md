@@ -169,9 +169,13 @@ Timezone is resolved by HDnavigator after authentication, using city and country
 | Tool | Arguments | Notes |
 | --- | --- | --- |
 | `get_new_chart` | `year`, `month`, `day`, `hour`, `minute`, `city`, `country`, optional `token` | Creates and saves a chart; charged |
-| `import_chart_from_image` | `image` (base64 or data URL), optional `name`, `values`, `directions`, `token` | Reads a bodygraph image, saves the chart; same 1 RUB price as `get_new_chart`; returns the same structure as `get_saved_chart` |
+| `import_chart_from_image` | `image` (base64 or data URL), optional `name`, `values`, `directions`, `token` | Reads a bodygraph image, saves the chart; same 1 cent price as `get_new_chart`; returns the same structure as `get_saved_chart` |
 | `list_saved_charts` | optional `limit`, `offset`, `token` | Free; next offset = `offset + len(charts)` |
 | `get_saved_chart` | `chart_id`, optional `token` | Free; ownership checked by HDnavigator |
+
+New charts, including bodygraph imports, cost **1 cent**, charged from your balance on the
+`hdnavigator.ru` website. MCP can be used for free if you add bodygraphs manually through the form
+on the website.
 
 `token` is optional now: it is only a fallback for clients that cannot send an `Authorization` header.
 Tool calls without either credential return an explicit authentication error.
@@ -303,6 +307,10 @@ opencode mcp add hdnavigator --global --url https://mcp.slavayank.com/mcp --head
 | `import_chart_from_image` | `image` (base64 или data URL), опционально `name`, `values`, `directions`, `token` | Распознаёт бодиграф по изображению и сохраняет карту; 1 ₽, как `get_new_chart`; ответ как у `get_saved_chart` |
 | `list_saved_charts` | опционально `limit`, `offset`, `token` | Бесплатно; следующий offset = `offset + len(charts)` |
 | `get_saved_chart` | `chart_id`, опционально `token` | Бесплатно; владельца проверяет HDnavigator |
+
+Новые карты, включая импорт по изображению, стоят **1 ₽**; плата списывается с баланса на сайте
+`hdnavigator.ru`. MCP можно пользоваться бесплатно, если добавлять бодиграфы вручную через форму
+на сайте.
 
 `token` теперь необязателен — это только fallback для клиентов, которые не умеют слать `Authorization`.
 Вызов без токена и без заголовка возвращает явную ошибку аутентификации.
