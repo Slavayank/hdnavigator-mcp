@@ -19,6 +19,7 @@ HDnavigator MCP connects an AI agent to the HDnavigator Human Design service.
 With these tools the agent can:
 
 - create and save a bodygraph from exact birth data;
+- import a bodygraph screenshot, recover its birth-time interval and save the chart for the same price as a new chart;
 - show `image_url` first, then `page_url` and structured facts;
 - list saved charts and open one by `chart_id`;
 - explain type, authority, profile, centers, gates, channels, variables and descriptions in the user's language.
@@ -168,6 +169,7 @@ Timezone is resolved by HDnavigator after authentication, using city and country
 | Tool | Arguments | Notes |
 | --- | --- | --- |
 | `get_new_chart` | `year`, `month`, `day`, `hour`, `minute`, `city`, `country`, optional `token` | Creates and saves a chart; charged |
+| `import_chart_from_image` | `image` (base64 or data URL), optional `name`, `values`, `directions`, `token` | Reads a bodygraph image, saves the chart; same 1 RUB price as `get_new_chart`; returns the same structure as `get_saved_chart` |
 | `list_saved_charts` | optional `limit`, `offset`, `token` | Free; next offset = `offset + len(charts)` |
 | `get_saved_chart` | `chart_id`, optional `token` | Free; ownership checked by HDnavigator |
 
@@ -298,6 +300,7 @@ opencode mcp add hdnavigator --global --url https://mcp.slavayank.com/mcp --head
 | Инструмент | Аргументы | Особенность |
 | --- | --- | --- |
 | `get_new_chart` | `year`, `month`, `day`, `hour`, `minute`, `city`, `country`, опционально `token` | Создаёт и сохраняет карту, платно |
+| `import_chart_from_image` | `image` (base64 или data URL), опционально `name`, `values`, `directions`, `token` | Распознаёт бодиграф по изображению и сохраняет карту; 1 ₽, как `get_new_chart`; ответ как у `get_saved_chart` |
 | `list_saved_charts` | опционально `limit`, `offset`, `token` | Бесплатно; следующий offset = `offset + len(charts)` |
 | `get_saved_chart` | `chart_id`, опционально `token` | Бесплатно; владельца проверяет HDnavigator |
 

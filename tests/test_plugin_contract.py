@@ -39,6 +39,7 @@ class HDnavigatorPluginContractTests(unittest.TestCase):
 
         for expected in [
             "get_new_chart",
+            "import_chart_from_image",
             "list_saved_charts",
             "get_saved_chart",
             "hdn_",

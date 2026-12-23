@@ -107,6 +107,17 @@ Use `list_saved_charts` for the user's library. It is paginated with `limit` and
 offset is `offset + limit`. Use `get_saved_chart` with a numeric `chart_id` when the user selects a
 saved chart. Both are free; `get_new_chart` consumes balance.
 
+Use `import_chart_from_image` when the user supplies a bodygraph image or screenshot to save and
+discuss. Pass the image as base64 or a data URL (`image`, PNG/JPEG/WebP up to 8 MB); an optional
+`name` is allowed. The image is read on HDnavigator, its birth-time interval is used to create the
+chart, and the response has the same structure as `get_saved_chart`. It costs the same 1 RUB as
+`get_new_chart`; an already saved chart is returned without charge. If the response has
+`status: "yellow"`, no chart was created yet: relay the returned `values`, `flags`, `directions` and
+`reason` to the user, ask them to check the highlighted activations against the image, then retry
+`import_chart_from_image` with corrected `values` (26 entries, Design then Personality) and optional
+`directions` (4 characters `L`/`R`/`?`); the image is not needed on that retry. `status: "red"` means
+the image could not be read; ask for a clearer screenshot showing all 13 activations on both sides.
+
 ## Response Style
 
 When a chart response contains `image_url`, show the bodygraph image first:
