@@ -44,6 +44,8 @@ class HDnavigatorPluginContractTests(unittest.TestCase):
             "get_saved_chart",
             "get_composite",
             "set_main_chart",
+            "is_main",
+            "main_chart_id",
             "hdn_",
             "token",
             "chat",

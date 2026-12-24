@@ -171,8 +171,8 @@ Timezone is resolved by HDnavigator after authentication, using city and country
 | --- | --- | --- |
 | `get_new_chart` | `year`, `month`, `day`, `hour`, `minute`, `city`, `country`, optional `token` | Creates and saves a chart; charged |
 | `import_chart_from_image` | `image` (base64 or data URL), optional `name`, `values`, `directions`, `token` | Reads a bodygraph image, saves the chart; same 1 cent price as `get_new_chart`; returns the same structure as `get_saved_chart` |
-| `list_saved_charts` | optional `limit`, `offset`, `token` | Free; next offset = `offset + len(charts)` |
-| `get_saved_chart` | `chart_id`, optional `token` | Free; ownership checked by HDnavigator |
+| `list_saved_charts` | optional `limit`, `offset`, `token` | Free; returns `main_chart_id` and per-chart `is_main`; next offset = `offset + len(charts)` |
+| `get_saved_chart` | `chart_id`, optional `token` | Free; ownership checked by HDnavigator; includes `is_main` |
 | `get_transit` | `mode` (`general`/`personal`), optional `lang`, `timezone`, `at`, `token` | Paid; returns transit image and descriptions; personal mode also requires `mcp:read` |
 | `get_composite` | `second_chart_id`, optional `first_chart_id`, `lang`, `token` | Paid; composite of two saved charts, first defaults to the main chart; returns inline JPEG and interaction channels |
 | `set_main_chart` | `chart_id`, optional `token` | Free; changes the main chart (`main_bg_id`) to a saved chart owned by the user |
@@ -311,8 +311,8 @@ opencode mcp add hdnavigator --global --url https://mcp.slavayank.com/mcp --head
 | --- | --- | --- |
 | `get_new_chart` | `year`, `month`, `day`, `hour`, `minute`, `city`, `country`, опционально `token` | Создаёт и сохраняет карту, платно |
 | `import_chart_from_image` | `image` (base64 или data URL), опционально `name`, `values`, `directions`, `token` | Распознаёт бодиграф по изображению и сохраняет карту; 1 ₽, как `get_new_chart`; ответ как у `get_saved_chart` |
-| `list_saved_charts` | опционально `limit`, `offset`, `token` | Бесплатно; следующий offset = `offset + len(charts)` |
-| `get_saved_chart` | `chart_id`, опционально `token` | Бесплатно; владельца проверяет HDnavigator |
+| `list_saved_charts` | опционально `limit`, `offset`, `token` | Бесплатно; возвращает `main_chart_id` и `is_main` у карт; следующий offset = `offset + len(charts)` |
+| `get_saved_chart` | `chart_id`, опционально `token` | Бесплатно; владельца проверяет HDnavigator; содержит `is_main` |
 | `get_transit` | `mode` (`general`/`personal`), опционально `lang`, `timezone`, `at`, `token` | Платно; картинка транзита и описания; режиму personal нужен также `mcp:read` |
 | `get_composite` | `second_chart_id`, опционально `first_chart_id`, `lang`, `token` | Платно; композит двух сохранённых карт, первая по умолчанию основная; inline JPEG и каналы взаимодействия |
 | `set_main_chart` | `chart_id`, опционально `token` | Бесплатно; меняет основную карту (`main_bg_id`) на сохранённую карту пользователя |

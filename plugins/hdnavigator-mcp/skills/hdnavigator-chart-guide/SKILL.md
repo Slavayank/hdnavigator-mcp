@@ -104,8 +104,10 @@ Send birth data in English field names. Preserve city and country exactly as pro
 service resolves timezone after authentication.
 
 Use `list_saved_charts` for the user's library. It is paginated with `limit` and `offset`; the next
-offset is `offset + limit`. Use `get_saved_chart` with a numeric `chart_id` when the user selects a
-saved chart. Both are free; `get_new_chart` consumes balance.
+offset is `offset + limit`. The list response includes top-level `main_chart_id` and each chart has
+`is_main`, so the main chart can be identified directly without guessing. `get_saved_chart` also
+returns `is_main`. Use `get_saved_chart` with a numeric `chart_id` when the user selects a saved chart.
+Both are free; `get_new_chart` consumes balance.
 
 Use `import_chart_from_image` when the user supplies a bodygraph image or screenshot to save and
 discuss. Pass the image as base64 or a data URL (`image`, PNG/JPEG/WebP up to 8 MB); an optional
