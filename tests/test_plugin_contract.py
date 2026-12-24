@@ -42,6 +42,7 @@ class HDnavigatorPluginContractTests(unittest.TestCase):
             "import_chart_from_image",
             "list_saved_charts",
             "get_saved_chart",
+            "get_composite",
             "hdn_",
             "token",
             "chat",

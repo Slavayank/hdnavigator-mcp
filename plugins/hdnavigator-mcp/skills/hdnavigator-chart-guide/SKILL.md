@@ -120,6 +120,25 @@ the form on the website. If the response has
 `directions` (4 characters `L`/`R`/`?`); the image is not needed on that retry. `status: "red"` means
 the image could not be read; ask for a clearer screenshot showing all 13 activations on both sides.
 
+Use `get_composite` for a composite of two saved charts owned by the signed-in user. Pass
+`second_chart_id`; omit `first_chart_id` to use the user's main chart, or pass both IDs explicitly
+for a pair such as two named people. Resolve names through `list_saved_charts` and ask the user to
+choose if several charts match a name before calling this paid tool. Use `lang: "ru"` or `"en"`.
+The call costs 1 cent (1 ₽) only on success: unavailable, incomplete or identical charts and failed
+calculations are not charged. If the second chart does not exist yet, offer `get_new_chart` or
+`import_chart_from_image` and name the total price: 2 cents (2 ₽) for a new chart plus its composite.
+
+The composite response includes an inline JPEG and structured data. Show the image first, using
+`first.color` and `second.color` to explain which colour belongs to which person (two-colour gates
+are active in both charts). Summarize type, authority, definition, defined and open centers. A
+composite has no profile of its own — do not copy either participant's profile. Explain channels by
+interaction: `electromagnetism` (each has one gate; these are exactly `new_channels`), `dominance`
+(one has the full channel, the other has neither gate), `compromise` (one has the full channel, the
+other has one of its gates), `partnership` (both have the full channel). Use `full_channel_in`,
+`first_gates`, `second_gates` and `sources` to show each person's contribution. If `new_channels` is
+empty, say no channels are created only by combining the charts. Translate returned descriptions
+into the user's language and do not repeat the paid call for the same pair.
+
 ## Response Style
 
 When a chart response contains `image_url`, show the bodygraph image first:

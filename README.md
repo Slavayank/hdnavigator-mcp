@@ -22,6 +22,7 @@ With these tools the agent can:
 - import a bodygraph screenshot, recover its birth-time interval and save the chart for the same price as a new chart;
 - show `image_url` first, then `page_url` and structured facts;
 - list saved charts and open one by `chart_id`;
+- build a composite of two saved charts with an image, shared definition and channel interaction breakdown;
 - explain type, authority, profile, centers, gates, channels, variables and descriptions in the user's language.
 
 - Hosted MCP endpoint: `https://mcp.slavayank.com/mcp`
@@ -172,10 +173,14 @@ Timezone is resolved by HDnavigator after authentication, using city and country
 | `import_chart_from_image` | `image` (base64 or data URL), optional `name`, `values`, `directions`, `token` | Reads a bodygraph image, saves the chart; same 1 cent price as `get_new_chart`; returns the same structure as `get_saved_chart` |
 | `list_saved_charts` | optional `limit`, `offset`, `token` | Free; next offset = `offset + len(charts)` |
 | `get_saved_chart` | `chart_id`, optional `token` | Free; ownership checked by HDnavigator |
+| `get_transit` | `mode` (`general`/`personal`), optional `lang`, `timezone`, `at`, `token` | Paid; returns transit image and descriptions; personal mode also requires `mcp:read` |
+| `get_composite` | `second_chart_id`, optional `first_chart_id`, `lang`, `token` | Paid; composite of two saved charts, first defaults to the main chart; returns inline JPEG and interaction channels |
 
 New charts, including bodygraph imports, cost **1 cent**, charged from your balance on the
-`hdnavigator.ru` website. MCP can be used for free if you add bodygraphs manually through the form
-on the website.
+`hdnavigator.ru` website. Successful transits and composites also cost 1 cent; unavailable,
+incomplete or identical charts and failed calculations are not charged. MCP can be used for free
+if you add bodygraphs manually through the form on the website. Creating a missing chart plus its
+composite costs 2 cents (2 ₽).
 
 `token` is optional now: it is only a fallback for clients that cannot send an `Authorization` header.
 Tool calls without either credential return an explicit authentication error.
@@ -307,10 +312,13 @@ opencode mcp add hdnavigator --global --url https://mcp.slavayank.com/mcp --head
 | `import_chart_from_image` | `image` (base64 или data URL), опционально `name`, `values`, `directions`, `token` | Распознаёт бодиграф по изображению и сохраняет карту; 1 ₽, как `get_new_chart`; ответ как у `get_saved_chart` |
 | `list_saved_charts` | опционально `limit`, `offset`, `token` | Бесплатно; следующий offset = `offset + len(charts)` |
 | `get_saved_chart` | `chart_id`, опционально `token` | Бесплатно; владельца проверяет HDnavigator |
+| `get_transit` | `mode` (`general`/`personal`), опционально `lang`, `timezone`, `at`, `token` | Платно; картинка транзита и описания; режиму personal нужен также `mcp:read` |
+| `get_composite` | `second_chart_id`, опционально `first_chart_id`, `lang`, `token` | Платно; композит двух сохранённых карт, первая по умолчанию основная; inline JPEG и каналы взаимодействия |
 
 Новые карты, включая импорт по изображению, стоят **1 ₽**; плата списывается с баланса на сайте
-`hdnavigator.ru`. MCP можно пользоваться бесплатно, если добавлять бодиграфы вручную через форму
-на сайте.
+`hdnavigator.ru`. Успешный транзит и композит тоже стоят 1 ₽; недоступные, неполные или одинаковые
+карты и ошибки расчёта не оплачиваются. MCP можно пользоваться бесплатно, если добавлять бодиграфы
+вручную через форму на сайте. Новая карта вместе с её композитом стоит 2 ₽.
 
 `token` теперь необязателен — это только fallback для клиентов, которые не умеют слать `Authorization`.
 Вызов без токена и без заголовка возвращает явную ошибку аутентификации.
