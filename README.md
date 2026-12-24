@@ -175,6 +175,7 @@ Timezone is resolved by HDnavigator after authentication, using city and country
 | `get_saved_chart` | `chart_id`, optional `token` | Free; ownership checked by HDnavigator |
 | `get_transit` | `mode` (`general`/`personal`), optional `lang`, `timezone`, `at`, `token` | Paid; returns transit image and descriptions; personal mode also requires `mcp:read` |
 | `get_composite` | `second_chart_id`, optional `first_chart_id`, `lang`, `token` | Paid; composite of two saved charts, first defaults to the main chart; returns inline JPEG and interaction channels |
+| `set_main_chart` | `chart_id`, optional `token` | Free; changes the main chart (`main_bg_id`) to a saved chart owned by the user |
 
 New charts, including bodygraph imports, cost **1 cent**, charged from your balance on the
 `hdnavigator.ru` website. Successful transits and composites also cost 1 cent; unavailable,
@@ -314,6 +315,7 @@ opencode mcp add hdnavigator --global --url https://mcp.slavayank.com/mcp --head
 | `get_saved_chart` | `chart_id`, опционально `token` | Бесплатно; владельца проверяет HDnavigator |
 | `get_transit` | `mode` (`general`/`personal`), опционально `lang`, `timezone`, `at`, `token` | Платно; картинка транзита и описания; режиму personal нужен также `mcp:read` |
 | `get_composite` | `second_chart_id`, опционально `first_chart_id`, `lang`, `token` | Платно; композит двух сохранённых карт, первая по умолчанию основная; inline JPEG и каналы взаимодействия |
+| `set_main_chart` | `chart_id`, опционально `token` | Бесплатно; меняет основную карту (`main_bg_id`) на сохранённую карту пользователя |
 
 Новые карты, включая импорт по изображению, стоят **1 ₽**; плата списывается с баланса на сайте
 `hdnavigator.ru`. Успешный транзит и композит тоже стоят 1 ₽; недоступные, неполные или одинаковые

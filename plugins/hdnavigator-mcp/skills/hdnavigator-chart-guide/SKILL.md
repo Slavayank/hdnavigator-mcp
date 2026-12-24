@@ -139,6 +139,13 @@ other has one of its gates), `partnership` (both have the full channel). Use `fu
 empty, say no channels are created only by combining the charts. Translate returned descriptions
 into the user's language and do not repeat the paid call for the same pair.
 
+Use `set_main_chart` when the user asks to make a saved chart their main chart. Resolve the chart ID
+from `list_saved_charts`; if the title is ambiguous, confirm which chart before changing it. The call
+is free, requires write access (`mcp:charts:write` for OAuth), changes only the authenticated user's
+main chart (`users.main_bg_id`) and returns the new chart plus `previous_main_chart_id` and `changed`.
+Mention that the main chart is used by personal transit and as the default first chart in
+`get_composite`. Do not call it repeatedly without a new user request.
+
 ## Response Style
 
 When a chart response contains `image_url`, show the bodygraph image first:
