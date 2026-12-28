@@ -141,6 +141,15 @@ other has one of its gates), `partnership` (both have the full channel). Use `fu
 empty, say no channels are created only by combining the charts. Translate returned descriptions
 into the user's language and do not repeat the paid call for the same pair.
 
+For `get_new_chart` and `import_chart_from_image`, pass optional `name` (1–100 characters)
+and `gender` (`male` or `female`) when supplied. Never infer gender from a name. Keep the
+fields when submitting corrected activations. Existing charts retain their saved metadata.
+
+Use `update_chart` to change the name or gender of a saved chart for free. Resolve `chart_id`
+from the library and clarify ambiguous matches. Send only the requested fields, at least one.
+Requires `mcp:charts:write` or an API token. Confirm the returned chart and `changed` status.
+The birth details and main chart stay unchanged.
+
 Use `set_main_chart` when the user asks to make a saved chart their main chart. Resolve the chart ID
 from `list_saved_charts`; if the title is ambiguous, confirm which chart before changing it. The call
 is free, requires write access (`mcp:charts:write` for OAuth), changes only the authenticated user's
