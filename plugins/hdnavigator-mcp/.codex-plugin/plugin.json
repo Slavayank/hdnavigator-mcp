@@ -1,7 +1,7 @@
 {
   "name": "hdnavigator-mcp",
-  "version": "0.8.1+universal.20261228",
-  "description": "8 Human Design tools for BodyGraphs, saved charts, transits and composites.",
+  "version": "0.9.0+universal.20261228",
+  "description": "11 Human Design tools for BodyGraphs, transits, composites, DreamRave, reference articles and Reflector cycles.",
   "author": {
     "name": "HDnavigator",
     "url": "https://hdnavigator.ru"
@@ -17,8 +17,8 @@
   "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "HDnavigator MCP",
-    "shortDescription": "8 tools for Human Design charts and transits.",
-    "longDescription": "8 Human Design tools for AI assistants. Create BodyGraphs from birth data or images, explore general and personal transits, and compare two charts. Each new chart, transit or composite costs 1 cent. List and open saved charts, edit names and gender, and set your main chart for free.",
+    "shortDescription": "11 tools for Human Design charts and cycles.",
+    "longDescription": "Explore saved charts, DreamRave and HDnavigator reference articles for free. Create or import a BodyGraph, check transits or compare two charts for 1 cent per successful calculation. Reflector calendars use the weekly or monthly website price.",
     "developerName": "HDnavigator",
     "category": "Productivity",
     "websiteURL": "https://hdnavigator.ru",

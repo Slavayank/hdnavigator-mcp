@@ -157,6 +157,22 @@ main chart (`users.main_bg_id`) and returns the new chart plus `previous_main_ch
 Mention that the main chart is used by personal transit and as the default first chart in
 `get_composite`. Do not call it repeatedly without a new user request.
 
+Use `get_dreamrave` for the sleep chart of an owned BodyGraph. Use `chart_id` from the saved list or
+omit it for the main chart. Show the private JPEG, link to `page_url` and explain the comparison
+with the daytime chart. This call is free.
+
+Use `lookup_human_design` for free reference material. Supply `kind` and a string `key`, e.g.
+`gate` and `10`, `line` and `10.3`, `channel` and `10-20`, or `center` and `Sacral`.
+Summarize the article in the requested language and include its `source_url`.
+
+Use `get_reflector_cycle` for an owned Reflector chart. Pass `period=prices` for a free quote
+in RUB. For a purchase, tell the user the current price for their chosen period and obtain
+agreement before calling with `week` (16 lunar gate intervals) or `month` (64).
+Omit `chart_id` for the main chart. Optional `start_at` is an ISO timestamp with seconds and
+offset, `timezone` is an IANA zone. Show the actual interval dates, time zone, price and the
+saved calendar link. Use the existing result for follow-up questions. Never automatically
+repeat a paid call after a timeout. All three tools accept `lang` set to `ru` or `en`.
+
 ## Response Style
 
 When a chart response contains `image_url`, show the bodygraph image first:

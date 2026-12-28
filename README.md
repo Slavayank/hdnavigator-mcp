@@ -14,9 +14,10 @@
 
 <a id="english"></a>
 
-**HDnavigator MCP 1.2.0** gives your AI assistant **8 Human Design tools**. Ask it to explain the chart image, type, authority, profile, centers, gates and channels in your language.
+**HDnavigator MCP 1.3.0** gives your AI assistant **11 Human Design tools**. Ask it to explain the chart image, type, authority, profile, centers, gates and channels in your language.
 
-- **Free** — list saved charts, open a chart, edit its name or gender, and set your main chart.
+- **Free** — look up articles, compare sleep and daytime charts, list saved charts, open a chart, edit its name or gender, and set your main chart.
+- **Reflector lunar calendar** — ask for current weekly and monthly prices in RUB before buying. The calendar is saved on HDnavigator.
 - **1 cent per successful calculation** — create a BodyGraph from birth data, import one from an image, explore general or personal transits, or build a composite of two saved charts.
 
 - Hosted MCP endpoint: `https://mcp.slavayank.com/mcp`
@@ -68,7 +69,7 @@ the connection. The token is never repeated back. See `skills/hdnavigator-chart-
 
 ## Authentication: three supported flows
 
-The server uses **dual-mode authentication**. All three flows call the same three tools.
+The server uses **dual-mode authentication**. All three flows call the same tools.
 
 ### 1. OAuth — recommended, no token in chat
 
@@ -169,12 +170,15 @@ Timezone is resolved by HDnavigator after authentication, using city and country
 | `get_saved_chart` | `chart_id`, optional `token` | Free; ownership checked by HDnavigator; includes `is_main` |
 | `get_transit` | `mode` (`general`/`personal`), optional `lang`, `timezone`, `at`, `token` | Paid; returns transit image and descriptions; personal mode also requires `mcp:read` |
 | `get_composite` | `second_chart_id`, optional `first_chart_id`, `lang`, `token` | Paid; composite of two saved charts, first defaults to the main chart; returns inline JPEG and interaction channels |
+| `get_dreamrave` | Optional `chart_id`, `lang`, `token` | Free sleep chart with inline JPEG and daytime comparison. Defaults to the main chart. |
+| `lookup_human_design` | `kind` (gate, line, channel, center), `key` (e.g. `10.3`), optional `lang`, `token` | Free article text and direct source link |
+| `get_reflector_cycle` | `period`, optional `chart_id`, `start_at`, `timezone`, `lang`, `token` | `prices` is a free quote. `week` or `month` purchases 16 or 64 lunar gate intervals at the website rate for an owned Reflector chart. Returns a saved calendar link. |
 | `update_chart` | `chart_id`, `name` (1–100 characters) and/or `gender` (`male` or `female`), optional `token` | Free, requires write access. Omitted fields stay unchanged. |
 | `set_main_chart` | `chart_id`, optional `token` | Free; changes the main chart (`main_bg_id`) to a saved chart owned by the user |
 
 New charts, including bodygraph imports, cost **1 cent**, charged from your balance on the
 `hdnavigator.ru` website. Successful transits and composites also cost 1 cent; unavailable,
-incomplete or identical charts and failed calculations are not charged. You can create charts manually on the website for free and use the four free MCP tools. Creating a missing chart plus its
+incomplete or identical charts and failed calculations are not charged. You can create charts manually on the website for free and use the free MCP tools. Creating a missing chart plus its
 composite costs 2 cents (2 ₽).
 
 `token` is optional now: it is only a fallback for clients that cannot send an `Authorization` header.
@@ -191,9 +195,10 @@ Tool calls without either credential return an explicit authentication error.
 
 # HDnavigator MCP для Codex / OpenCode
 
-**HDnavigator MCP 1.2.0** даёт ИИ-ассистенту **8 инструментов для Дизайна Человека**. Ассистент покажет бодиграф и объяснит тип, авторитет, профиль, центры, ворота и каналы на вашем языке.
+**HDnavigator MCP 1.3.0** даёт ИИ-ассистенту **11 инструментов для Дизайна Человека**. Ассистент покажет бодиграф и объяснит тип, авторитет, профиль, центры, ворота и каналы на вашем языке.
 
-- **Бесплатно** — посмотреть список карт, открыть бодиграф, изменить имя или пол, выбрать основную карту.
+- **Бесплатно** — найти статью в справочнике, сравнить ночную карту с дневной, посмотреть список карт, открыть бодиграф, изменить имя или пол, выбрать основную карту.
+- **Лунный цикл Рефлектора** — узнать стоимость недели и месяца можно бесплатно. Оплаченный календарь сохраняется в профиле.
 - **По 1 ₽ за успешный расчёт** — построить бодиграф по данным рождения, импортировать карту по изображению, рассчитать общий или персональный транзит, составить композит двух сохранённых карт.
 
 - MCP-сервер: `https://mcp.slavayank.com/mcp`
@@ -311,12 +316,15 @@ opencode mcp add hdnavigator --global --url https://mcp.slavayank.com/mcp --head
 | `get_saved_chart` | `chart_id`, опционально `token` | Бесплатно; владельца проверяет HDnavigator; содержит `is_main` |
 | `get_transit` | `mode` (`general`/`personal`), опционально `lang`, `timezone`, `at`, `token` | Платно; картинка транзита и описания; режиму personal нужен также `mcp:read` |
 | `get_composite` | `second_chart_id`, опционально `first_chart_id`, `lang`, `token` | Платно; композит двух сохранённых карт, первая по умолчанию основная; inline JPEG и каналы взаимодействия |
+| `get_dreamrave` | Опционально `chart_id`, `lang`, `token` | Бесплатная ночная карта с изображением и сравнением с дневной. По умолчанию используется основная карта. |
+| `lookup_human_design` | `kind` (gate, line, channel, center), `key` (например, `10.3`), опционально `lang`, `token` | Бесплатный текст статьи и прямая ссылка на источник |
+| `get_reflector_cycle` | `period`, опционально `chart_id`, `start_at`, `timezone`, `lang`, `token` | `prices` бесплатно покажет тарифы сайта. `week` или `month` оплачивает и сохраняет календарь на 16 или 64 лунных интервала. Доступно для карт Рефлекторов. |
 | `update_chart` | `chart_id`, `name` (1–100 символов) и/или `gender` (`male` или `female`), опционально `token` | Бесплатно, требуется право записи. Пропущенные поля сохраняются. |
 | `set_main_chart` | `chart_id`, опционально `token` | Бесплатно; меняет основную карту (`main_bg_id`) на сохранённую карту пользователя |
 
 Новые карты, включая импорт по изображению, стоят **1 ₽**; плата списывается с баланса на сайте
 `hdnavigator.ru`. Успешный транзит и композит тоже стоят 1 ₽; недоступные, неполные или одинаковые
-карты и ошибки расчёта не оплачиваются. Вручную на сайте можно бесплатно создавать карты и работать с ними через четыре бесплатных инструмента MCP. Новая карта вместе с её композитом стоит 2 ₽.
+карты и ошибки расчёта не оплачиваются. Вручную на сайте можно бесплатно создавать карты и работать с ними через бесплатные инструменты MCP. Новая карта вместе с её композитом стоит 2 ₽.
 
 `token` теперь необязателен — это только fallback для клиентов, которые не умеют слать `Authorization`.
 Вызов без токена и без заголовка возвращает явную ошибку аутентификации.
