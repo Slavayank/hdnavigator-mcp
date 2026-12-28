@@ -14,16 +14,10 @@
 
 <a id="english"></a>
 
-HDnavigator MCP connects an AI agent to the HDnavigator Human Design service.
+**HDnavigator MCP 1.2.0** gives your AI assistant **8 Human Design tools**. Ask it to explain the chart image, type, authority, profile, centers, gates and channels in your language.
 
-With these tools the agent can:
-
-- create and save a bodygraph from exact birth data;
-- import a bodygraph screenshot, recover its birth-time interval and save the chart for the same price as a new chart;
-- show `image_url` first, then `page_url` and structured facts;
-- list saved charts and open one by `chart_id`;
-- build a composite of two saved charts with an image, shared definition and channel interaction breakdown;
-- explain type, authority, profile, centers, gates, channels, variables and descriptions in the user's language.
+- **Free** — list saved charts, open a chart, edit its name or gender, and set your main chart.
+- **1 cent per successful calculation** — create a BodyGraph from birth data, import one from an image, explore general or personal transits, or build a composite of two saved charts.
 
 - Hosted MCP endpoint: `https://mcp.slavayank.com/mcp`
 - Website (token, balance, usage): `https://hdnavigator.ru`
@@ -165,7 +159,7 @@ the agent runs it, saves `HDNAVIGATOR_MCP_TOKEN` and configures the client. Rest
 
 Timezone is resolved by HDnavigator after authentication, using city and country.
 
-## Tools
+## Tools (8)
 
 | Tool | Arguments | Notes |
 | --- | --- | --- |
@@ -180,8 +174,7 @@ Timezone is resolved by HDnavigator after authentication, using city and country
 
 New charts, including bodygraph imports, cost **1 cent**, charged from your balance on the
 `hdnavigator.ru` website. Successful transits and composites also cost 1 cent; unavailable,
-incomplete or identical charts and failed calculations are not charged. MCP can be used for free
-if you add bodygraphs manually through the form on the website. Creating a missing chart plus its
+incomplete or identical charts and failed calculations are not charged. You can create charts manually on the website for free and use the four free MCP tools. Creating a missing chart plus its
 composite costs 2 cents (2 ₽).
 
 `token` is optional now: it is only a fallback for clients that cannot send an `Authorization` header.
@@ -198,8 +191,10 @@ Tool calls without either credential return an explicit authentication error.
 
 # HDnavigator MCP для Codex / OpenCode
 
-Плагин подключает агента к сервису HDnavigator (Design Человека): создать бодиграф, показать картинку
-и ссылку, список сохранённых расчётов и объяснение параметров на языке пользователя.
+**HDnavigator MCP 1.2.0** даёт ИИ-ассистенту **8 инструментов для Дизайна Человека**. Ассистент покажет бодиграф и объяснит тип, авторитет, профиль, центры, ворота и каналы на вашем языке.
+
+- **Бесплатно** — посмотреть список карт, открыть бодиграф, изменить имя или пол, выбрать основную карту.
+- **По 1 ₽ за успешный расчёт** — построить бодиграф по данным рождения, импортировать карту по изображению, рассчитать общий или персональный транзит, составить композит двух сохранённых карт.
 
 - MCP-сервер: `https://mcp.slavayank.com/mcp`
 - Сайт (токен, баланс, статистика): `https://hdnavigator.ru`
@@ -306,7 +301,7 @@ opencode mcp add hdnavigator --global --url https://mcp.slavayank.com/mcp --head
 
 Часовой пояс определяет HDnavigator после аутентификации по городу и стране.
 
-## Инструменты
+## Инструменты (8)
 
 | Инструмент | Аргументы | Особенность |
 | --- | --- | --- |
@@ -321,8 +316,7 @@ opencode mcp add hdnavigator --global --url https://mcp.slavayank.com/mcp --head
 
 Новые карты, включая импорт по изображению, стоят **1 ₽**; плата списывается с баланса на сайте
 `hdnavigator.ru`. Успешный транзит и композит тоже стоят 1 ₽; недоступные, неполные или одинаковые
-карты и ошибки расчёта не оплачиваются. MCP можно пользоваться бесплатно, если добавлять бодиграфы
-вручную через форму на сайте. Новая карта вместе с её композитом стоит 2 ₽.
+карты и ошибки расчёта не оплачиваются. Вручную на сайте можно бесплатно создавать карты и работать с ними через четыре бесплатных инструмента MCP. Новая карта вместе с её композитом стоит 2 ₽.
 
 `token` теперь необязателен — это только fallback для клиентов, которые не умеют слать `Authorization`.
 Вызов без токена и без заголовка возвращает явную ошибку аутентификации.

@@ -1,7 +1,7 @@
 {
   "name": "hdnavigator-mcp",
-  "version": "0.8.0+universal.20261228",
-  "description": "Create, view, and explain Human Design charts with HDnavigator.",
+  "version": "0.8.1+universal.20261228",
+  "description": "8 Human Design tools for BodyGraphs, saved charts, transits and composites.",
   "author": {
     "name": "HDnavigator",
     "url": "https://hdnavigator.ru"
@@ -17,8 +17,8 @@
   "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "HDnavigator MCP",
-    "shortDescription": "Create and discuss Human Design charts.",
-    "longDescription": "Create, view, and explain Human Design charts from exact birth data or a bodygraph image. HDnavigator securely connects Codex to the user's saved charts, returns the bodygraph image and detailed chart parameters, changes the main chart, and provides authoritative descriptions that Codex can translate and explain in the user's language. New charts cost 1 cent from the hdnavigator.ru balance; transits and composites of two saved charts cost 1 cent each; changing the main chart is free; MCP can be used for free if bodygraphs are added manually on the website.",
+    "shortDescription": "8 tools for Human Design charts and transits.",
+    "longDescription": "8 Human Design tools for AI assistants. Create BodyGraphs from birth data or images, explore general and personal transits, and compare two charts. Each new chart, transit or composite costs 1 cent. List and open saved charts, edit names and gender, and set your main chart for free.",
     "developerName": "HDnavigator",
     "category": "Productivity",
     "websiteURL": "https://hdnavigator.ru",
